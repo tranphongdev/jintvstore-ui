@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #111038;
+  --color-gold: #D7A65A;
+  --color-gold-light: #E8C17C;
+  --color-gray-bg: #FAF8F5;
+  --color-gray-card: #ECECEC;
+  --color-gray-text: #808080;
+}
+
+html, body {
+  background-color: #FAF8F5;
+  color: #111038;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Custom continuous sliding pattern for Mystery Box as requested */
+.diagonal-pattern {
+  background-size: 30px 30px;
+  background-image: linear-gradient(
+    45deg, 
+    rgba(17, 16, 56, 0.03) 25%, 
+    transparent 25%, 
+    transparent 50%, 
+    rgba(17, 16, 56, 0.03) 50%, 
+    rgba(17, 16, 56, 0.03) 75%, 
+    transparent 75%, 
+    transparent
+  );
+  animation: bg-slide 10s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes bg-slide {
+  from {
+    background-position: 0px 0px;
+  }
+  to {
+    background-position: 200px 0px;
+  }
+}
+
+/* Custom helper utilities for smooth rendering and transitions */
+.will-change-transform {
+  will-change: transform, opacity;
+}
+
+/* Hide scrollbar defaults */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #D7A65A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #111038;
+}
